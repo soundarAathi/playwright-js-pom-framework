@@ -1,0 +1,11 @@
+const { test: base, expect } = require('@playwright/test');
+const { LoginPage } = require('../pages/LoginPage');
+const { InventoryPage } = require('../pages/InventoryPage');
+const { CartPage } = require('../pages/CartPage');
+
+const test = base.extend({
+  loginPage: async ({ page }, use) => use(new LoginPage(page)),
+  inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
+  cartPage: async ({ page }, use) => use(new CartPage(page))
+});
+module.exports = { test, expect };
